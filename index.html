@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>待办管理系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 待办管理系统</h1>
+        </header>
+
+        <div class="todo-input-section">
+            <input
+                type="text"
+                id="todoInput"
+                placeholder="添加新的待办事项..."
+                autocomplete="off"
+            >
+            <select id="prioritySelect">
+                <option value="low">低优先级</option>
+                <option value="medium" selected>中优先级</option>
+                <option value="high">高优先级</option>
+            </select>
+            <button id="addBtn">添加</button>
+        </div>
+
+        <div class="filter-section">
+            <button class="filter-btn active" data-filter="all">全部</button>
+            <button class="filter-btn" data-filter="active">进行中</button>
+            <button class="filter-btn" data-filter="completed">已完成</button>
+        </div>
+
+        <div class="stats-section">
+            <div class="stat">
+                <span class="stat-label">总计：</span>
+                <span id="totalCount">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">进行中：</span>
+                <span id="activeCount">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">已完成：</span>
+                <span id="completedCount">0</span>
+            </div>
+        </div>
+
+        <ul id="todoList" class="todo-list"></ul>
+
+        <div class="empty-state" id="emptyState">
+            <p>暂无待办事项</p>
+            <p class="empty-hint">添加你的第一个待办事项开始吧！</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
